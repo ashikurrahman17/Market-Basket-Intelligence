@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Dataset · Market Basket</title>
+    <!-- Bootstrap 5 + Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Google Font (Inter) for consistency -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #f4f6fb;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+        .upload-wrapper {
+            width: 100%;
+            max-width: 520px;
+        }
+        .card-upload {
+            border: none;
+            border-radius: 32px;
+            background: #ffffff;
+            box-shadow: 0 24px 48px -16px rgba(0,20,40,0.18);
+            padding: 2rem 2rem 2.2rem;
+            transition: all 0.2s;
+        }
+        .card-upload:hover {
+            box-shadow: 0 32px 56px -20px rgba(0,30,70,0.22);
+        }
+        .upload-header {
+            text-align: center;
+            margin-bottom: 1.8rem;
+        }
+        .upload-header .icon-circle {
+            background: #e6edfb;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.75rem;
+            color: #1f3a7a;
+            font-size: 2rem;
+        }
+        .upload-header h3 {
+            font-weight: 700;
+            font-size: 1.6rem;
+            letter-spacing: -0.02em;
+            color: #0b1d3a;
+            margin: 0;
+        }
+        .upload-header .sub {
+            color: #5a6e91;
+            font-size: 0.9rem;
+            font-weight: 400;
+            margin-top: 0.2rem;
+        }
+        .form-group-custom {
+            margin-bottom: 1.5rem;
+        }
+        .form-group-custom label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #1f2a44;
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .form-group-custom label i {
+            color: #2a4b8d;
+        }
+        .form-control-custom {
+            border: 2px dashed #dce1ec;
+            border-radius: 20px;
+            padding: 1.5rem 1rem;
+            background: #fafcff;
+            transition: all 0.15s ease;
+            cursor: pointer;
+            width: 100%;
+            font-size: 0.9rem;
+            color: #1f2a44;
+        }
+        .form-control-custom:hover {
+            border-color: #8aa1c9;
+            background: #f5f9ff;
+        }
+        .form-control-custom:focus {
+            border-color: #1f3a7a;
+            background: #ffffff;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(31,58,122,0.08);
+        }
+        .form-control-custom::file-selector-button {
+            background: #eef2fa;
+            border: none;
+            border-radius: 40px;
+            padding: 0.5rem 1.4rem;
+            font-weight: 500;
+            color: #1f3a7a;
+            margin-right: 1rem;
+            transition: 0.15s;
+            font-family: 'Inter', sans-serif;
+        }
+        .form-control-custom::file-selector-button:hover {
+            background: #dce4f2;
+        }
+        .file-hint {
+            font-size: 0.75rem;
+            color: #7a8aa8;
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .btn-upload {
+            background: #0b1d3a;
+            border: none;
+            border-radius: 60px;
+            padding: 0.8rem 1.8rem;
+            font-weight: 600;
+            font-size: 1rem;
+            color: white;
+            width: 100%;
+            transition: all 0.15s ease;
+            box-shadow: 0 6px 14px -6px rgba(11,29,58,0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        .btn-upload:hover {
+            background: #1f3a7a;
+            transform: translateY(-2px);
+            box-shadow: 0 14px 24px -10px #0b1d3a70;
+            color: white;
+        }
+        .btn-upload:active {
+            transform: translateY(1px);
+        }
+        .footer-note {
+            text-align: center;
+            margin-top: 1.2rem;
+            font-size: 0.75rem;
+            color: #8a9bb8;
+        }
+        .footer-note i {
+            margin-right: 0.25rem;
+        }
+        /* django form overrides */
+        .card-upload p {
+            margin-bottom: 0;
+        }
+        .card-upload input[type="file"] {
+            border: 2px dashed #dce1ec;
+            border-radius: 20px;
+            padding: 1.2rem 1rem;
+            background: #fafcff;
+            width: 100%;
+            font-size: 0.9rem;
+            color: #1f2a44;
+            transition: 0.15s;
+        }
+        .card-upload input[type="file"]:hover {
+            border-color: #8aa1c9;
+            background: #f5f9ff;
+        }
+        .card-upload input[type="file"]:focus {
+            border-color: #1f3a7a;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(31,58,122,0.08);
+        }
+        .card-upload input[type="file"]::file-selector-button {
+            background: #eef2fa;
+            border: none;
+            border-radius: 40px;
+            padding: 0.5rem 1.4rem;
+            font-weight: 500;
+            color: #1f3a7a;
+            margin-right: 1rem;
+            transition: 0.15s;
+            font-family: 'Inter', sans-serif;
+        }
+        .card-upload input[type="file"]::file-selector-button:hover {
+            background: #dce4f2;
+        }
+        .card-upload label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #1f2a44;
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .card-upload label i {
+            color: #2a4b8d;
+        }
+        /* hide default django form help text / errors */
+        .card-upload .helptext {
+            display: none;
+        }
+        .card-upload .errorlist {
+            color: #b33c3c;
+            font-size: 0.8rem;
+            list-style: none;
+            padding: 0;
+            margin: 0.2rem 0 0.5rem;
+        }
+        .card-upload .errorlist li {
+            background: #fde8e8;
+            padding: 0.3rem 0.8rem;
+            border-radius: 40px;
+            display: inline-block;
+        }
+        .card-upload .form-group {
+            margin-bottom: 1.5rem;
+        }
+        /* responsive */
+        @media (max-width: 480px) {
+            .card-upload {
+                padding: 1.5rem;
+            }
+            .upload-header h3 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="upload-wrapper">
+        <div class="card-upload">
+            <!-- header -->
+            <div class="upload-header">
+                <div class="icon-circle">
+                    <i class="bi bi-cloud-upload"></i>
+                </div>
+                <h3>Upload Retail Dataset</h3>
+                <div class="sub">CSV or Excel · market basket ready</div>
+            </div>
+
+            <!-- form -->
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                
+                <!-- render form fields with custom styling -->
+                <div class="form-group">
+                    {{ form.as_p }}
+                </div>
+
+                <!-- additional file hint (optional) -->
+                <div class="file-hint">
+                    <i class="bi bi-info-circle"></i> Supported: .csv, .xlsx, .xls (max 10MB)
+                </div>
+
+                <button type="submit" class="btn-upload mt-3">
+                    <i class="bi bi-arrow-right-circle"></i> Upload &amp; Analyze
+                </button>
+            </form>
+
+            <div class="footer-note">
+                <i class="bi bi-shield-check"></i> Your data stays private · processed locally
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS (optional) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
